@@ -19,6 +19,11 @@ change may still require corresponding changes to your site.
 For more documentation about YAAB and the core package, see the
 [YAAB repository](https://github.com/eianlei/yaab).
 
+## Template versus Fork
+This repository is intended to be used with GitHub's Use this template feature, not as a traditional fork.
+
+Your new repository has its own Git history, content and configuration. It is not expected to synchronize with this starter repository. Reusable functionality is maintained through the YAAB core dependency instead.
+
 ## Requirements
 
 - Node.js `>=22.23.4`
@@ -26,13 +31,25 @@ For more documentation about YAAB and the core package, see the
 
 ## Get started on development system
 
-Clone the starter, then install dependencies and start the development server.
+1. Sign in to GitHub and open the
+   [YAAB Starter repository](https://github.com/eianlei/yaab-starter).
+2. Select **Use this template** > **Create a new repository**, choose an owner
+   and repository name, then create the repository.
+3. Clone your new repository, then install dependencies and start the
+   development server. Replace `YOUR-USERNAME` and `YOUR-REPOSITORY` with
+   your repository's owner and name.
  
 ```bash
-git clone https://github.com/eianlei/yaab-starter.git
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+cd YOUR-REPOSITORY
 pnpm install --frozen-lockfile
+pnpm exec playwright install
 pnpm exec astro dev --background
 ```
+Playwright's browser installation is required for rendering Mermaid diagrams
+and must be run before building in each new environment. Repeat it when a
+Playwright update requires new browser versions.
+
 After the dev server starts you should see something like:
 ```
 Added 1 entry to minimumReleaseAgeExclude in pnpm-workspace.yaml (set minimumReleaseAgeStrict to true to gate these updates with a prompt):
@@ -56,7 +73,8 @@ Now you can see the dev site at `http://localhost:4321`
 And stop it by `astro dev stop`
 
 ### build for production preview
-If you already have the project directory, start with `pnpm install`.
+If you already have the project directory, install dependencies and
+Playwright's browsers as shown above before building.
 Astro prints the local URL in the terminal. To build and preview the static
 site:
 
@@ -69,7 +87,7 @@ The production site is generated in `dist/`. Deploy that directory to a static
 host.  
 
 ## Deploy `dist/` to production
-You can use the sample [deploy-yaab.sh](deploy-yaab.sh) script to deploy the generated `dist/` to production. Just configure to the script your site specific details.
+You can use the sample [deploy-yaab.sh](deploy-yaab.sh) script to deploy the generated `dist/` to production. Configure the script with your site-specific details, and run `pnpm exec playwright install` in the project directory on the server before its first build.
 
 ## Deploy to a Linux VPS example
 See the following article:
@@ -153,6 +171,14 @@ deliberately before rebuilding.
 ## [More documentation at yaab core repository](https://github.com/eianlei/yaab)
 
 Even more documentation with examples at https://yaab.ianleiman.com/.
+
+## Contributing
+
+Improvements to the starter template belong in the yaab-starter repository.
+
+Changes to reusable blogging functionality belong in the YAAB core repository.
+
+Your blog content remains in your own repository.
 
 ## License and sample content
 
