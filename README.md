@@ -24,31 +24,57 @@ For more documentation about YAAB and the core package, see the
 - Node.js `>=22.23.4`
 - pnpm
 
-## Get started
+## Get started on development system
 
 Clone the starter, then install dependencies and start the development server.
-Replace `YOUR-USERNAME` with the GitHub account or organization that hosts the
-repository:
-
-```powershell
-git clone https://github.com/YOUR-USERNAME/yaab-starter.git
-Set-Location -LiteralPath yaab-starter
+ 
+```bash
+git clone https://github.com/eianlei/yaab-starter.git
 pnpm install --frozen-lockfile
-pnpm dev
+pnpm exec astro dev --background
 ```
+After the dev server starts you should see something like:
+```
+Added 1 entry to minimumReleaseAgeExclude in pnpm-workspace.yaml (set minimumReleaseAgeStrict to true to gate these updates with a prompt):
+  @yaab/core@0.1.1
+Packages: +1 -1 (98% reused)
+↓-
 
+dependencies:
+↑ @yaab/core 0.1.0 → 0.1.1
+
+✓ Lockfile passes supply-chain policies
+
+Done in 594ms using pnpm v12.29.0
+Dev server running at http://localhost:4321 (pid 22568)
+  Stop:   astro dev stop
+  Status: astro dev status
+  Logs:   astro dev logs
+```
+Now you can see the dev site at `http://localhost:4321`
+
+And stop it by `astro dev stop`
+
+### build for production preview
 If you already have the project directory, start with `pnpm install`.
 Astro prints the local URL in the terminal. To build and preview the static
 site:
 
-```powershell
+```bash
 pnpm build
 pnpm preview
 ```
 
 The production site is generated in `dist/`. Deploy that directory to a static
-host. There is no separate test or type-check script configured in this
-starter.
+host.  
+
+## Deploy `dist/` to production
+You can use the sample [deploy-yaab.sh](deploy-yaab.sh) script to deploy the generated `dist/` to production. Just configure to the script your site specific details.
+
+## Deploy to a Linux VPS example
+See the following article:
+
+https://yaab.ianleiman.com/posts/publish_example/
 
 ## Customize the site
 
@@ -63,14 +89,6 @@ remain in this repository when you update that package.
 The content-image helper scans the two image folders described below. If you
 move that helper, update its alias in both [`astro.config.mjs`](./astro.config.mjs)
 and [`tsconfig.json`](./tsconfig.json).
-
-### Development-only redirects
-
-[`src/middleware.ts`](./src/middleware.ts) redirects development `GET` requests
-for `/dives`, `/countries`, `/sites`, `/trips`, `/buddies`, `/map`,
-`/equipment`, `/config`, `/help`, and `/info` to the YAAB author's diving-log
-site. Remove or change this middleware if those routes are not appropriate
-for your site. The redirects are enabled only in development.
 
 ## Add posts and pages
 
