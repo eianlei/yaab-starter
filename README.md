@@ -4,6 +4,21 @@ YAAB Starter is a Markdown-first blog built with Astro and the reusable
 `@yaab/core` package. It generates a static site from Markdown content, so the
 built site can be hosted by a static web host.
 
+See example at https://yaab.ianleiman.com/ and more documentation.
+
+
+## Relationship to YAAB Core
+
+This repository is the complete, customizable site template: it owns the
+content, `site.yaml` configuration, Astro routes, and site-specific setup.
+`@yaab/core` is the shared package used by the site for reusable layouts,
+components, and helpers. Updating the package updates shared code; it does not
+replace your content or the routes in this repository. A breaking package
+change may still require corresponding changes to your site.
+
+For more documentation about YAAB and the core package, see the
+[YAAB repository](https://github.com/eianlei/yaab).
+
 ## Requirements
 
 - Node.js `>=22.23.4`
@@ -116,6 +131,10 @@ pnpm build
 Review and commit the resulting manifest and lockfile changes. For an update
 outside the declared range, review the package's release notes and update it
 deliberately before rebuilding.
+
+## [More documentation at yaab core repository](https://github.com/eianlei/yaab)
+
+Even more documentation with examples at https://yaab.ianleiman.com/.
 
 ## License and sample content
 
